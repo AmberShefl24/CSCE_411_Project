@@ -29,7 +29,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(_summary(schema))
     errors = []
     errors = user_input_uniqueness(schema, errors)
-    print(errors)
+    for error in errors:
+        print(f"[ERROR] {error}")
     return 1 if (args.strict and schema.errors) else 0
 
     
