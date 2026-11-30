@@ -1,0 +1,39 @@
+import sys
+import json
+import argparse
+from typing import List, Optional
+from mermaid_parser import parse_file, _summary
+from validator import user_input_uniqueness
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    ap = argparse.ArgumentParser(description="Parse a Mermaid erDiagram file.")
+    ap.add_argument("file", help="path to a .mmd file")
+    group = ap.add_mutually_exclusive_group()
+    group.add_argument("--json", action="store_true", help="print the parsed schema as JSON")
+    group.add_argument("--emit", action="store_true", help="print the schema re-serialized as Mermaid")
+    ap.add_argument("--strict", action="store_true", help="exit with status 1 on any parse error")
+    args = ap.parse_args(argv)
+
+    try:
+        schema = parse_file(args.file)
+    except OSError as e:
+        print(f"cannot read '{args.file}': {e}", file=sys.stderr)
+        return 2
+
+    if args.json:
+        print(json.dumps(schema.to_dict(), indent=2))
+    elif args.emit:
+        print(schema.to_mermaid(), end="")
+    else:
+        print(_summary(schema))
+    errors = []
+    errors = user_input_uniqueness(schema, errors)
+    print(errors)
+    return 1 if (args.strict and schema.errors) else 0
+
+    
+
+
+if __name__ == "__main__":
+    sys.exit(main())

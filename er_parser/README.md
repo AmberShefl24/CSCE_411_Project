@@ -28,7 +28,7 @@ On macOS, use `python3` instead of `python`.
 ## Quick start
 
 ```
-python3 mermaid_parser.py diagrams/bookstore.mmd
+python3 main.py diagrams/bookstore.mmd
 python3 test_parser.py
 ```
 
