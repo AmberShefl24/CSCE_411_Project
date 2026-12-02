@@ -1,0 +1,10 @@
+erDiagram
+    DEPT {
+        int dept_id PK
+        string dept_name
+    }
+    EMPLOYEE {
+        int employee_id PK
+        string dept_name FK "references DEPT"
+    }
+    DEPT ||--o{ EMPLOYEE : employs

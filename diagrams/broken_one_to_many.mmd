@@ -1,0 +1,11 @@
+erDiagram
+    PATIENT {
+        int patient_id PK
+        string full_name
+    }
+    APPOINTMENT {
+        int appointment_id PK
+        int patient_id FK, UK
+        datetime scheduled_time
+    }
+    PATIENT ||--o{ APPOINTMENT : attends
