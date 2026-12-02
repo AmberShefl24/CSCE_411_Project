@@ -3,7 +3,7 @@ from typing import List
 from models import Schema
 
 
-def user_input_uniqueness (schema: Schema, errors: List[str]) -> Schema:
+def user_input_uniqueness (schema: Schema, errors: List[str]) -> List[str]:
     # This function adds additional uniqueness constraints not explicitly defined in the Mermaid diagram
     constraints = input("Enter additional uniqueness constraints (comma-separated, e.g., 'entity1.attribute1, entity2.attribute2'): ")
     constraints = constraints.lower()
@@ -20,7 +20,7 @@ def user_input_uniqueness (schema: Schema, errors: List[str]) -> Schema:
 
     return errors
 
-def user_input_not_uniqueness (schema: Schema, errors: List[str]) -> Schema:
+def user_input_not_uniqueness (schema: Schema, errors: List[str]) -> List[str]:
     # This function checks for attributes that are unique but shouldn't be in the Mermaid diagram
     constraints = input("Enter not uniqueness constraints (comma-separated, e.g., 'entity1.attribute1, entity2.attribute2'): ")
     constraints = constraints.lower()
@@ -33,6 +33,8 @@ def user_input_not_uniqueness (schema: Schema, errors: List[str]) -> Schema:
                 uniqueness_constraints.remove(f"{entity.name.lower()}.{attr.name.lower()}")
     if len(uniqueness_constraints) > 0:
         errors.append(f"Entity(s) and/or attribute(s) {', '.join(uniqueness_constraints)} is/are not defined in the Mermaid diagram.")
+
+    return errors
                 
 
 def relationship_fk_checks(schema: Schema, errors: List[str]) -> List[str]:
