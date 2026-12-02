@@ -1,5 +1,17 @@
 """
 llm_validator.py - Method B: check a Mermaid ER diagram for uniqueness errors with an LLM.
+
+The LLM (Google Gemini) gets the raw diagram text (not the parser's output), the
+user's uniqueness lists, and the same rules Method A checks. It answers with a
+JSON list of errors. An empty list means the diagram passes.
+
+Setup: put your key on one line in er_parser/gemini_key.txt (that file is in
+.gitignore, so it is never committed), or run:  export GEMINI_API_KEY=your_key
+
+Usage (same arguments as main.py; the JSON file is optional):
+  python3 er_parser/llm_validator.py diagrams/broken/broken_one_to_many.mmd
+  python3 er_parser/llm_validator.py diagrams/correct/university.mmd jsons/user_only/university.json
+  python3 er_parser/llm_validator.py FILE [JSON] --model gemini-3.5-flash-lite
 """
 import argparse
 import json
@@ -26,8 +38,9 @@ Check ONLY these rules:
    "many" side must NOT be tagged UK.
 4. user_unique: each attribute in the user's UNIQUE list must be unique.
 5. user_not_unique: each attribute in the user's NOT-UNIQUE list must NOT be unique.
-Do not report anything else. Skip many-to-many relationships.
+6. missing_attribute: an attribute in either list that does not exist in the diagram.
 We don't check if the FK is actually pointing to the right attribute or is there, just whether it is unique or not.
+Do not report anything else. Skip many-to-many relationships.
 
 User's UNIQUE list (ENTITY.attribute, may be empty):
 {unique_list}
@@ -38,8 +51,10 @@ User's NOT-UNIQUE list (ENTITY.attribute, may be empty):
 Diagram:
 {diagram}
 
-Answer with ONLY a JSON list, no other text. One object per error:
-[{{"entity": "ENTITY", "attribute": "attribute", "rule": "one_to_many"}}]
+Answer with ONLY a JSON list, no other text. One object per error, where "reason"
+is one short sentence explaining why it is an error:
+[{{"entity": "ENTITY", "attribute": "attribute", "rule": "one_to_many",
+   "reason": "patient_id is the FK on the many side of PATIENT-APPOINTMENT but is tagged UK, so each patient could only have one appointment."}}]
 If there are no errors, answer exactly: []"""
 
 
@@ -94,7 +109,8 @@ def parse_answer(text: str) -> List[dict]:
     errors = json.loads(match.group(0))
     return [{"entity": str(e.get("entity", "")).upper(),
              "attribute": str(e.get("attribute", "")).lower(),
-             "rule": str(e.get("rule", ""))}
+             "rule": str(e.get("rule", "")),
+             "reason": str(e.get("reason", "")).strip()}
             for e in errors if isinstance(e, dict)]
 
 
@@ -129,6 +145,8 @@ def main() -> int:
 
     for e in errors:
         print(f"[ERROR] {e['entity']}.{e['attribute']} breaks {e['rule']}")
+        if e["reason"]:
+            print(f"        {e['reason']}")
     print(f"Result: {'FAIL' if errors else 'PASS'}  ({seconds:.2f}s, {args.model})")
     return 1 if errors else 0
 

@@ -1,0 +1,12 @@
+{
+  "uniqueness": [
+    "DEPT.dept_id"
+  ],
+  "not_uniqueness": [
+    "DEPT.budget"
+  ],
+  "correct output": [
+    "EMPLOYEE.dept_name - FK points to DEPT.dept_name, which is not PK or UK",
+    "DEPT.budget - on the not-unique list but not in the diagram"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "uniqueness": [],
+  "not_uniqueness": [],
+  "correct output": [
+    "PAYMENT.order_id - FK of the ORDER/PAYMENT 1:1 but has no UK"
+  ]
+}

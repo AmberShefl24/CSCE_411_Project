@@ -1,0 +1,7 @@
+{
+  "uniqueness": [],
+  "not_uniqueness": [],
+  "correct output": [
+    "APPOINTMENT.patient_id - FK on the many side of PATIENT/APPOINTMENT 1:M but tagged UK"
+  ]
+}
