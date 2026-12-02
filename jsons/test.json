@@ -1,0 +1,9 @@
+{
+  "uniqueness": [
+    "BOOK.title"
+  ],
+  "not_uniqueness": [
+    "BOOK.isbn",
+    "AUTHOR.author_id"
+  ]
+}

@@ -29,10 +29,26 @@ On macOS, use `python3` instead of `python`.
 
 ```
 python3 main.py diagrams/bookstore.mmd
+python3 main.py diagrams/bookstore.mmd constraints.json
 python3 test_parser.py
 ```
 
 The test run should print 15 lines starting with `ok`.
+
+The optional second argument to `main.py` is a JSON file for the extra
+uniqueness checks. When supplied, it replaces the interactive prompts:
+
+```json
+{
+  "uniqueness": ["CUSTOMER.email"],
+  "not_uniqueness": ["BOOK.title"]
+}
+```
+
+Both fields are optional arrays of `ENTITY.attribute` strings. `uniqueness`
+lists attributes that should be unique, and `not_uniqueness` lists attributes
+that should not be unique. If the JSON argument is omitted, `main.py` prompts
+for both lists as before.
 
 ## Input format
 

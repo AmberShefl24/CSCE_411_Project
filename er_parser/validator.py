@@ -1,13 +1,14 @@
-from typing import List
+from typing import List, Optional
 
 from models import Schema
 
 
-def user_input_uniqueness (schema: Schema, errors: List[str]) -> List[str]:
+def user_input_uniqueness (schema: Schema, errors: List[str],
+                          constraints: Optional[List[str]] = None) -> List[str]:
     # This function adds additional uniqueness constraints not explicitly defined in the Mermaid diagram
-    constraints = input("Enter additional uniqueness constraints (comma-separated, e.g., 'entity1.attribute1, entity2.attribute2'): ")
-    constraints = constraints.lower()
-    uniqueness_constraints = [constraint.strip() for constraint in constraints.split(",") if constraint.strip()]
+    if constraints is None:
+        constraints = input("Enter additional uniqueness constraints (comma-separated, e.g., 'entity1.attribute1, entity2.attribute2'): ").split(",")
+    uniqueness_constraints = [constraint.strip().lower() for constraint in constraints if constraint.strip()]
     for entity in schema.entities.values():
         for attr in entity.attributes.values():
             if f"{entity.name.lower()}.{attr.name.lower()}" in uniqueness_constraints:
@@ -20,11 +21,12 @@ def user_input_uniqueness (schema: Schema, errors: List[str]) -> List[str]:
 
     return errors
 
-def user_input_not_uniqueness (schema: Schema, errors: List[str]) -> List[str]:
+def user_input_not_uniqueness (schema: Schema, errors: List[str],
+                               constraints: Optional[List[str]] = None) -> List[str]:
     # This function checks for attributes that are unique but shouldn't be in the Mermaid diagram
-    constraints = input("Enter not uniqueness constraints (comma-separated, e.g., 'entity1.attribute1, entity2.attribute2'): ")
-    constraints = constraints.lower()
-    uniqueness_constraints = [constraint.strip() for constraint in constraints.split(",") if constraint.strip()]
+    if constraints is None:
+        constraints = input("Enter not uniqueness constraints (comma-separated, e.g., 'entity1.attribute1, entity2.attribute2'): ").split(",")
+    uniqueness_constraints = [constraint.strip().lower() for constraint in constraints if constraint.strip()]
     for entity in schema.entities.values():
         for attr in entity.attributes.values():
             if f"{entity.name.lower()}.{attr.name.lower()}" in uniqueness_constraints:
