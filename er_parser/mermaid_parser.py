@@ -247,7 +247,7 @@ def resolve_foreign_keys(schema: Schema) -> None:
                     if target:
                         attr.references = target
                         col = ents[target].attributes.get(attr.name)
-                        attr.references_column = (col.name if col and col.is_unique
+                        attr.references_column = (col.name if col
                                                   else _single_pk(ents[target]))
                         if target not in neighbors[ent.name]:
                             schema.diagnostics.append(Diagnostic(attr.line, "warning",
