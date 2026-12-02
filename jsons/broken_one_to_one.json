@@ -1,12 +1,14 @@
 {
   "uniqueness": [
+    "PROFILE.profile_id",
     "PROFILE.bio"
   ],
   "not_uniqueness": [
     "USER.user_id"
   ],
   "correct output": [
-    "[ERROR] Uniqueness constraint for PROFILE.bio is not explicitly defined in the Mermaid diagram.",
-    "[ERROR] Uniqueness constraint for USER.user_id is explicitly defined when it shouldn't be in the Mermaid diagram."
+    "PROFILE.bio: --UK not stated",
+    "USER.user_id: --UK is stated but should not be",
+    "PROFILE.user_id: --FK isn't UK when it should be for 1:1 relationship"
   ]
 }

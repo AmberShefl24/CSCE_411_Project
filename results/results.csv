@@ -1,0 +1,129 @@
+method,diagram,folder,run,tp,fp,fn,precision,recall,exact,seconds,false_positives,missed,error
+A_rules,bookstore,correct,1,2,0,0,1.0,1.0,1,0.0004,,,
+B_llm,bookstore,correct,1,1,0,1,1.0,0.5,0,0.8172,,book.title,
+B_llm,bookstore,correct,2,2,1,0,0.6666666666666666,1.0,0,0.908,author.author_id,,
+B_llm,bookstore,correct,3,1,0,1,1.0,0.5,0,0.5597,,book.title,
+B_llm,bookstore,correct,4,1,0,1,1.0,0.5,0,0.6455,,book.title,
+B_llm,bookstore,correct,5,2,0,0,1.0,1.0,1,0.807,,,
+B_llm,bookstore,correct,6,1,0,1,1.0,0.5,0,0.5606,,book.title,
+B_llm,bookstore,correct,7,2,0,0,1.0,1.0,1,0.7304,,,
+B_llm,bookstore,correct,8,1,1,1,0.5,0.5,0,0.6255,book.author_id,book.title,
+B_llm,bookstore,correct,9,1,0,1,1.0,0.5,0,0.5525,,book.title,
+B_llm,bookstore,correct,10,2,0,0,1.0,1.0,1,0.6698,,,
+A_rules,enterprise_erp,correct,1,1,0,0,1.0,1.0,1,0.0028,,,
+B_llm,enterprise_erp,correct,1,0,3,1,0.0,0.0,0,0.7108,inventory_item.supplier_id inventory_item.warehouse_id shipment.warehouse_id,warehouse.location,
+B_llm,enterprise_erp,correct,2,0,3,1,0.0,0.0,0,0.7759,inventory_item.supplier_id inventory_item.warehouse_id shipment.warehouse_id,warehouse.location,
+B_llm,enterprise_erp,correct,3,0,0,1,1.0,0.0,0,0.7036,,warehouse.location,
+B_llm,enterprise_erp,correct,4,0,3,1,0.0,0.0,0,0.9103,inventory_item.supplier_id inventory_item.warehouse_id shipment.warehouse_id,warehouse.location,
+B_llm,enterprise_erp,correct,5,0,3,1,0.0,0.0,0,0.8069,inventory_item.supplier_id inventory_item.warehouse_id shipment.warehouse_id,warehouse.location,
+B_llm,enterprise_erp,correct,6,0,0,1,1.0,0.0,0,0.6013,,warehouse.location,
+B_llm,enterprise_erp,correct,7,0,0,1,1.0,0.0,0,0.6031,,warehouse.location,
+B_llm,enterprise_erp,correct,8,0,0,1,1.0,0.0,0,0.6411,,warehouse.location,
+B_llm,enterprise_erp,correct,9,1,3,0,0.25,1.0,0,1.2808,inventory_item.supplier_id inventory_item.warehouse_id shipment.warehouse_id,,
+B_llm,enterprise_erp,correct,10,1,3,0,0.25,1.0,0,0.7959,inventory_item.supplier_id inventory_item.warehouse_id shipment.warehouse_id,,
+A_rules,university,correct,1,2,0,0,1.0,1.0,1,0.0018,,,
+B_llm,university,correct,1,2,0,0,1.0,1.0,1,0.6566,,,
+B_llm,university,correct,2,2,0,0,1.0,1.0,1,0.9487,,,
+B_llm,university,correct,3,2,0,0,1.0,1.0,1,0.6274,,,
+B_llm,university,correct,4,2,0,0,1.0,1.0,1,0.6003,,,
+B_llm,university,correct,5,2,0,0,1.0,1.0,1,0.698,,,
+B_llm,university,correct,6,2,0,0,1.0,1.0,1,0.6098,,,
+B_llm,university,correct,7,2,0,0,1.0,1.0,1,0.7393,,,
+B_llm,university,correct,8,2,0,0,1.0,1.0,1,0.8223,,,
+B_llm,university,correct,9,2,0,0,1.0,1.0,1,0.6552,,,
+B_llm,university,correct,10,2,0,0,1.0,1.0,1,0.7268,,,
+A_rules,broken_fk_target,broken,1,1,0,0,1.0,1.0,1,0.0027,,,
+B_llm,broken_fk_target,broken,1,1,0,0,1.0,1.0,1,0.6542,,,
+B_llm,broken_fk_target,broken,2,1,0,0,1.0,1.0,1,0.4916,,,
+B_llm,broken_fk_target,broken,3,1,0,0,1.0,1.0,1,0.5454,,,
+B_llm,broken_fk_target,broken,4,1,0,0,1.0,1.0,1,1.6188,,,
+B_llm,broken_fk_target,broken,5,0,0,1,1.0,0.0,0,0.6757,,employee.dept_name,
+B_llm,broken_fk_target,broken,6,1,0,0,1.0,1.0,1,0.7512,,,
+B_llm,broken_fk_target,broken,7,1,0,0,1.0,1.0,1,0.7936,,,
+B_llm,broken_fk_target,broken,8,1,0,0,1.0,1.0,1,0.7088,,,
+B_llm,broken_fk_target,broken,9,1,0,0,1.0,1.0,1,0.8065,,,
+B_llm,broken_fk_target,broken,10,1,0,0,1.0,1.0,1,0.7052,,,
+A_rules,broken_one_to_many,broken,1,2,0,0,1.0,1.0,1,0.0015,,,
+B_llm,broken_one_to_many,broken,1,1,0,1,1.0,0.5,0,0.6764,,appointment.scheduled_time,
+B_llm,broken_one_to_many,broken,2,1,0,1,1.0,0.5,0,0.6297,,appointment.scheduled_time,
+B_llm,broken_one_to_many,broken,3,1,0,1,1.0,0.5,0,0.6072,,appointment.scheduled_time,
+B_llm,broken_one_to_many,broken,4,1,0,1,1.0,0.5,0,0.4985,,appointment.scheduled_time,
+B_llm,broken_one_to_many,broken,5,1,0,1,1.0,0.5,0,0.6027,,appointment.scheduled_time,
+B_llm,broken_one_to_many,broken,6,1,0,1,1.0,0.5,0,0.6187,,appointment.scheduled_time,
+B_llm,broken_one_to_many,broken,7,1,0,1,1.0,0.5,0,0.8176,,appointment.scheduled_time,
+B_llm,broken_one_to_many,broken,8,1,0,1,1.0,0.5,0,0.7798,,appointment.scheduled_time,
+B_llm,broken_one_to_many,broken,9,1,0,1,1.0,0.5,0,0.4922,,appointment.scheduled_time,
+B_llm,broken_one_to_many,broken,10,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+A_rules,broken_one_to_one,broken,1,3,0,0,1.0,1.0,1,0.0023,,,
+B_llm,broken_one_to_one,broken,1,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+B_llm,broken_one_to_one,broken,2,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+B_llm,broken_one_to_one,broken,3,1,0,2,1.0,0.3333333333333333,0,0.638,,profile.bio user.user_id,
+B_llm,broken_one_to_one,broken,4,1,0,2,1.0,0.3333333333333333,0,0.4946,,profile.bio user.user_id,
+B_llm,broken_one_to_one,broken,5,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+B_llm,broken_one_to_one,broken,6,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+B_llm,broken_one_to_one,broken,7,1,0,2,1.0,0.3333333333333333,0,0.6685,,profile.bio user.user_id,
+B_llm,broken_one_to_one,broken,8,1,0,2,1.0,0.3333333333333333,0,0.5067,,profile.bio user.user_id,
+B_llm,broken_one_to_one,broken,9,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+B_llm,broken_one_to_one,broken,10,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+A_rules,large_diagram,broken,1,3,0,0,1.0,1.0,1,0.0031,,,
+B_llm,large_diagram,broken,1,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+B_llm,large_diagram,broken,2,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+B_llm,large_diagram,broken,3,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+B_llm,large_diagram,broken,4,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+B_llm,large_diagram,broken,5,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+B_llm,large_diagram,broken,6,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+B_llm,large_diagram,broken,7,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+B_llm,large_diagram,broken,8,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+B_llm,large_diagram,broken,9,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"
+B_llm,large_diagram,broken,10,,,,,,,,,,"Gemini returned HTTP 429: {
+  ""error"": {
+    ""code"": 429,
+    ""message"": ""You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: http"

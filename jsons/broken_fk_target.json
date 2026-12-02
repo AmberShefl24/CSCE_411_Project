@@ -1,13 +1,11 @@
 {
   "uniqueness": [
-    "EMPLOYEE.dept_name"
+    ""
   ],
   "not_uniqueness": [
-    "DEPT.dept_id"
+    ""
   ],
   "correct output": [
-    "[ERROR] Uniqueness constraint for EMPLOYEE.dept_name is not explicitly defined in the Mermaid diagram.",
-    "[ERROR] Uniqueness constraint for DEPT.dept_id is explicitly defined when it shouldn't be in the Mermaid diagram.",
-    "[ERROR] EMPLOYEE.dept_name references DEPT.dept_name, which is not PK or UK (line 8)."
+    "EMPLOYEE.dept_name: -- FK target isn't UK or PK"
   ]
 }

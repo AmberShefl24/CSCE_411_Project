@@ -1,12 +1,12 @@
 {
   "uniqueness": [
-    "INVENTORY_ITEM.warehouse_id"
+    "WAREHOUSE.location",
+    "INVENTORY_ITEM.sku"
   ],
   "not_uniqueness": [
-    "SUPPLIER.tax_id"
+    ""
   ],
   "correct output": [
-    "[ERROR] Uniqueness constraint for INVENTORY_ITEM.warehouse_id is not explicitly defined in the Mermaid diagram.",
-    "[ERROR] Uniqueness constraint for SUPPLIER.tax_id is explicitly defined when it shouldn't be in the Mermaid diagram."
+    "WAREHOUSE.location: --UK not stated"
   ]
 }
