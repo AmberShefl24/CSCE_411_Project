@@ -1,0 +1,12 @@
+{
+  "uniqueness": [
+    "BOOK.title"
+  ],
+  "not_uniqueness": [
+    "BOOK.isbn"
+  ],
+  "correct output": [
+    "[ERROR] Uniqueness constraint for BOOK.title is not explicitly defined in the Mermaid diagram.",
+    "[ERROR] Uniqueness constraint for BOOK.isbn is explicitly defined when it shouldn't be in the Mermaid diagram."
+  ]
+}

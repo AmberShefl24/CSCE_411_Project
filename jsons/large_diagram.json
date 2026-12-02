@@ -1,0 +1,13 @@
+{
+  "uniqueness": [
+    "ADDRESS.street_address"
+  ],
+  "not_uniqueness": [
+    "CUSTOMER.email"
+  ],
+  "correct output": [
+    "[ERROR] Uniqueness constraint for ADDRESS.street_address is not explicitly defined in the Mermaid diagram.",
+    "[ERROR] Uniqueness constraint for CUSTOMER.email is explicitly defined when it shouldn't be in the Mermaid diagram.",
+    "[ERROR] PAYMENT.order_id is the FK of a 1:1 relationship but is not PK or UK (line 58)."
+  ]
+}

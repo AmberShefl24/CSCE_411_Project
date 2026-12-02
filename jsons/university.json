@@ -1,0 +1,12 @@
+{
+  "uniqueness": [
+    "SECTION.course_id"
+  ],
+  "not_uniqueness": [
+    "STUDENT.email"
+  ],
+  "correct output": [
+    "[ERROR] Uniqueness constraint for SECTION.course_id is not explicitly defined in the Mermaid diagram.",
+    "[ERROR] Uniqueness constraint for STUDENT.email is explicitly defined when it shouldn't be in the Mermaid diagram."
+  ]
+}

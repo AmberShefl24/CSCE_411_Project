@@ -1,0 +1,13 @@
+{
+  "uniqueness": [
+    "APPOINTMENT.scheduled_time"
+  ],
+  "not_uniqueness": [
+    "APPOINTMENT.patient_id"
+  ],
+  "correct output": [
+    "[ERROR] Uniqueness constraint for APPOINTMENT.scheduled_time is not explicitly defined in the Mermaid diagram.",
+    "[ERROR] Uniqueness constraint for APPOINTMENT.patient_id is explicitly defined when it shouldn't be in the Mermaid diagram.",
+    "[ERROR] APPOINTMENT.patient_id is the FK of a 1:M relationship but is tagged UK, which only allows one per parent (line 8)."
+  ]
+}

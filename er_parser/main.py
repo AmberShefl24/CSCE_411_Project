@@ -13,9 +13,13 @@ def _load_constraints(path: str) -> Dict[str, List[str]]:
     if not isinstance(data, dict):
         raise ValueError("the JSON root must be an object")
 
-    unexpected = set(data) - {"uniqueness", "not_uniqueness"}
+    unexpected = set(data) - {"uniqueness", "not_uniqueness", "correct output"}
     if unexpected:
         raise ValueError(f"unknown constraint field(s): {', '.join(sorted(unexpected))}")
+
+    expected_output = data.get("correct output", [])
+    if not isinstance(expected_output, list) or not all(isinstance(item, str) for item in expected_output):
+        raise ValueError("'correct output' must be an array of strings")
 
     constraints = {}
     for key in ("uniqueness", "not_uniqueness"):

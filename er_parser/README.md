@@ -50,6 +50,10 @@ lists attributes that should be unique, and `not_uniqueness` lists attributes
 that should not be unique. If the JSON argument is omitted, `main.py` prompts
 for both lists as before.
 
+Test constraint files may also include a `"correct output"` array containing
+the expected `[ERROR]` lines. The CLI ignores this field; it is included for
+manual comparison with the actual output.
+
 ## Input format
 
 A text file containing a Mermaid ER diagram:
