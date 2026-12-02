@@ -3,7 +3,7 @@ import json
 import argparse
 from typing import List, Optional
 from mermaid_parser import parse_file, _summary
-from validator import user_input_uniqueness
+from validator import user_input_not_uniqueness, user_input_uniqueness
 
 
 def main(argv: Optional[List[str]] = None) -> int:
@@ -27,10 +27,15 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(schema.to_mermaid(), end="")
     else:
         print(_summary(schema))
+
+
     errors = []
     errors = user_input_uniqueness(schema, errors)
+    errors = user_input_not_uniqueness(schema, errors)
     for error in errors:
         print(f"[ERROR] {error}")
+
+
     return 1 if (args.strict and schema.errors) else 0
 
     
