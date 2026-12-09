@@ -1,0 +1,14 @@
+{
+  "uniqueness": [
+    "BOOK.title",
+    "AUTHOR.email"
+  ],
+  "not_uniqueness": [
+    "BOOK.isbn",
+    "AUTHOR.name"
+  ],
+  "correct output": [
+    "BOOK.title - on the unique list but has no UK",
+    "BOOK.isbn - on the not-unique list but is tagged UK"
+  ]
+}

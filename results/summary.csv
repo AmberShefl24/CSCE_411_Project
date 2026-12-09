@@ -1,0 +1,11 @@
+method,category,checks,failed_calls,precision,recall,exact_accuracy,avg_seconds
+A_rules,clean,3,0,1.0,1.0,1.0,0.0012
+A_rules,structural_only,4,0,1.0,1.0,1.0,0.0029
+A_rules,user_only,3,0,1.0,1.0,1.0,0.001
+A_rules,both,4,0,1.0,1.0,1.0,0.0009
+A_rules,all,14,0,1.0,1.0,1.0,0.0016
+B_llm,clean,15,0,0.0,1.0,0.267,0.9423
+B_llm,structural_only,20,0,1.0,0.5,0.5,0.9429
+B_llm,user_only,15,0,0.438,0.175,0.0,0.9663
+B_llm,both,19,1,0.96,0.571,0.368,1.1979
+B_llm,all,69,1,0.586,0.402,0.304,1.0181

@@ -1,0 +1,12 @@
+{
+  "uniqueness": [
+    "APPOINTMENT.scheduled_time"
+  ],
+  "not_uniqueness": [
+    "PATIENT.full_name"
+  ],
+  "correct output": [
+    "APPOINTMENT.patient_id - FK on the many side of PATIENT/APPOINTMENT 1:M but tagged UK",
+    "APPOINTMENT.scheduled_time - on the unique list but has no UK"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "uniqueness": [
+    "ADDRESS.street_address",
+    "PRODUCT.sku"
+  ],
+  "not_uniqueness": [
+    "CUSTOMER.email",
+    "CUSTOMER.full_name"
+  ],
+  "correct output": [
+    "PAYMENT.order_id - FK of the ORDER/PAYMENT 1:1 but has no UK",
+    "ADDRESS.street_address - on the unique list but has no UK",
+    "CUSTOMER.email - on the not-unique list but is tagged UK"
+  ]
+}

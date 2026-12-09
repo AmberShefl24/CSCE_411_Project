@@ -1,7 +1,8 @@
 """Tests for mermaid_parser.py. Run with:  python -m pytest test_parser.py  (or: python test_parser.py)"""
 import glob
 import os
-from mermaid_parser import parse, parse_file, EXACTLY_ONE, ZERO_OR_ONE, ZERO_OR_MANY, ONE_OR_MANY
+from mermaid_parser import parse, parse_file
+from models import EXACTLY_ONE, ZERO_OR_ONE, ZERO_OR_MANY, ONE_OR_MANY
 
 
 HERE = os.path.dirname(os.path.abspath(__file__))

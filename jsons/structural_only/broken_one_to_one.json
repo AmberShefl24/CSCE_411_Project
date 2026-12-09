@@ -1,0 +1,7 @@
+{
+  "uniqueness": [],
+  "not_uniqueness": [],
+  "correct output": [
+    "PROFILE.user_id - FK of the USER/PROFILE 1:1 but has no UK"
+  ]
+}

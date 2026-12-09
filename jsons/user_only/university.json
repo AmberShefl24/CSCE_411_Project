@@ -1,0 +1,16 @@
+{
+  "uniqueness": [
+    "COURSE.title",
+    "PROFESSOR.employee_id"
+  ],
+  "not_uniqueness": [
+    "STUDENT.email",
+    "PROFESSOR.department",
+    "STUDENT.gpa"
+  ],
+  "correct output": [
+    "COURSE.title - on the unique list but has no UK",
+    "STUDENT.email - on the not-unique list but is tagged UK",
+    "STUDENT.gpa - on the not-unique list but not in the diagram"
+  ]
+}

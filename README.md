@@ -1,100 +1,207 @@
 # Mermaid ER Diagram Uniqueness Validator
 
-CSCE 411 Final Project, Fall 2026 — Defense Line
+CSCE 411 Final Project, Fall 2026 (Defense Line)
 
-**Team:** *Amber Shefl, Ryan Bussom, Bryce Closman*
+**Team:** Amber Shefl, Ryan Bussom, Bryce Closman
 
-## Overview
+Checks Mermaid ER diagrams for uniqueness errors, and compares two ways of
+finding them: a rule-based validator (Method A) and a Gemini LLM (Method B).
 
-This project automatically checks Mermaid ER diagrams (`erDiagram`) for design
-errors in uniqueness and key constraints. It targets errors that aren't simple
-syntax mistakes: a diagram can render perfectly and still describe a database
-that can't enforce the relationships it shows.
+## Commands
 
-For example, a diagram may draw a one-to-many relationship between `PATIENT`
-and `APPOINTMENT`, but if `APPOINTMENT.patient_id` is tagged `UK`, the database
-only allows one appointment per patient. The diagram and its keys disagree,
-and the validator reports it.
+Run everything from the `CSCE_411_Project` folder. On macOS use `python3`.
 
-## Status
+### Validate a diagram (Method A)
 
-| Part | Status |
+```
+python3 er_parser/main.py diagrams/correct/university.mmd
+```
+
+It prints the parsed diagram, then asks for two lists. Type any attributes you
+want checked as `ENTITY.attribute`, separated by commas, or press Enter to skip
+a list:
+
+```
+Enter additional uniqueness constraints (comma-separated, e.g., 'entity1.attribute1, entity2.attribute2'): course.title, student.email
+Enter not uniqueness constraints (comma-separated, e.g., 'entity1.attribute1, entity2.attribute2'): professor.department
+```
+
+- **Unique list:** attributes that should be unique (PK or UK).
+- **Not-unique list:** attributes that shouldn't be.
+
+The structural checks always run, whatever you type. Any errors are printed at
+the end as `[ERROR] ...` lines.
+
+To skip the prompts, pass a JSON file with the lists as a second argument (the
+format is under [Input files](#input-files)):
+
+```
+python3 er_parser/main.py diagrams/correct/university.mmd jsons/user_only/university.json
+```
+
+| Option | Effect |
 | --- | --- |
-| Diagram parser (`er_parser/`) | Done, 15 tests passing |
-| User uniqueness rules (input format and the code that reads it) | Not started |
-| Validator (rules 1–5) | Not started |
+| `--json` | print the parsed diagram as JSON |
+| `--emit` | print the diagram rewritten as Mermaid |
+| `--strict` | exit with status 1 if the diagram has syntax errors |
 
-## Validation rules
+### Validate a diagram with the LLM (Method B)
 
-The validator will check two kinds of rules.
+```
+python3 er_parser/llm_validator.py diagrams/broken/broken_one_to_many.mmd jsons/both/broken_one_to_many.json
+```
 
-**Structural rules** are built in. They follow from how keys and
-relationships work, so they apply to every diagram:
+**Needs a Gemini API key:** put it on one line in `er_parser/gemini_key.txt`, or
+run `export GEMINI_API_KEY=your_key`. Use `--model NAME` to pick a different
+Gemini model (default `gemini-3.5-flash-lite`).
 
-| # | Rule | Example of a violation |
-| --- | --- | --- |
-| 1 | A PK is already unique; a UK tag beside it is redundant (warning) | `int id PK, UK` |
-| 2 | In a 1:1 relationship, the FK must be UK or PK | `ORDER \|\|--\|\| PAYMENT` with `PAYMENT.order_id FK` |
-| 3 | In a 1:M relationship, the FK on the many side must not be UK | `PATIENT \|\|--o{ APPOINTMENT` with `APPOINTMENT.patient_id FK, UK` |
+### Compare both methods on every test case
 
-**Uniqueness rules** will come from the user. Which columns should be unique
-depends on the business domain (an email is unique in one system and shared
-in another), so the validator won't guess from column names. The user will
-list the columns that must be unique, and every other column is treated as
-not unique:
+```
+python3 er_parser/evaluator.py               # both methods, 5 LLM runs per case
+python3 er_parser/evaluator.py --skip-llm    # Method A only, no API calls
+python3 er_parser/evaluator.py --runs 1      # quicker
+```
 
-| # | Rule | Example of a violation |
-| --- | --- | --- |
-| 4 | Every listed attribute carries a UK (or PK) tag | `CUSTOMER.ssn` is listed; diagram has `string ssn` |
-| 5 | Every attribute not listed carries no UK tag | `CUSTOMER.full_name` isn't listed; diagram has `string full_name UK` |
+| Option | Effect |
+| --- | --- |
+| `--runs N` | LLM runs per test case (default 5) |
+| `--delay S` | seconds between LLM calls, for the free tier's rate limit (default 10) |
+| `--model NAME` | Gemini model to use |
+| `--skip-llm` | run Method A only |
 
-Rules 4 and 5 skip two kinds of columns:
+Writes `results/results.csv` (one row per method, case and run) and
+`results/summary.csv` (precision, recall, exact accuracy and average time per
+method and category). A full run makes 70 Gemini calls and takes about 12
+minutes. If calls fail with HTTP 429, the free tier's limit was hit: wait and
+run again.
 
-- **PK columns** are always unique, so they never need to be listed.
-- **FK columns** are covered by rules 2 and 3, since whether an FK should be
-  unique depends on its relationship, not on the user's list.
+### Run the tests
+
+```
+python3 er_parser/test_parser.py      # 15 parser tests
+python3 er_parser/test_validator.py   # 10 validator tests
+```
+
+Each test prints a line starting with `ok`.
+
+## Requirements
+
+- Python 3.8 or newer (tested on 3.13)
+- No packages to install
+- Method B only: a Google Gemini API key and an internet connection
+
+## What it checks
+
+**Structural rules** apply to every diagram:
+
+| Rule | Example of an error |
+| --- | --- |
+| The attribute an FK points to must be PK or UK | `EMPLOYEE.dept_name FK` points to `DEPT.dept_name`, which has no UK |
+| In a 1:1 relationship, the FK must be PK or UK | `ORDER \|\|--\|\| PAYMENT` with `PAYMENT.order_id FK` |
+| In a 1:M relationship, the FK must not be UK | `PATIENT \|\|--o{ APPOINTMENT` with `APPOINTMENT.patient_id FK, UK` |
+
+Many-to-many relationships, and relationships with no FK, are skipped.
+
+**User rules** come from two optional lists, since whether an attribute should
+be unique depends on what the database is for:
+
+| Rule | Example of an error |
+| --- | --- |
+| Attributes on the `uniqueness` list must be PK or UK | `BOOK.title` is listed but has no UK |
+| Attributes on the `not_uniqueness` list must not be PK or UK | `BOOK.isbn` is listed but is tagged UK |
+| Every listed attribute must exist in the diagram | `STUDENT.gpa` is listed but doesn't exist |
+
+Attributes on neither list aren't checked. Names are matched without regard to
+case.
+
+## Input files
+
+**Diagrams** are Mermaid `erDiagram` files (`.mmd`). Keys go after the
+attribute name, separated by commas:
+
+```
+erDiagram
+    PATIENT {
+        int patient_id PK
+        string full_name
+    }
+    APPOINTMENT {
+        int appointment_id PK
+        int patient_id FK, UK
+        datetime scheduled_time
+    }
+    PATIENT ||--o{ APPOINTMENT : attends
+```
+
+The parser works out which entity each FK points to from its name
+(`patient_id` matches `PATIENT.patient_id`). For an unusual name, add a hint:
+`string dept_name FK "references DEPT"`.
+
+**Test case files** are JSON. The first two lists are the user's input;
+`correct output` is the hand-checked answer key the evaluator scores against,
+one line per expected error, starting with `ENTITY.attribute`:
+
+```json
+{
+  "uniqueness": ["APPOINTMENT.scheduled_time"],
+  "not_uniqueness": ["PATIENT.full_name"],
+  "correct output": [
+    "APPOINTMENT.patient_id - FK on the many side of PATIENT/APPOINTMENT 1:M but tagged UK",
+    "APPOINTMENT.scheduled_time - on the unique list but has no UK"
+  ]
+}
+```
 
 ## Project structure
 
 ```
 CSCE_411_Project/
-├── README.md            this file
-├── .gitignore
-├── diagrams/            toy input diagrams (.mmd)
-├── er_parser/           parser: reads .mmd files into Python objects
-│   ├── README.md        parser documentation
-│   ├── mermaid_parser.py
-│   └── test_parser.py
-└── validator/           validator: applies the rules above (not started)
+├── README.md
+├── diagrams/
+│   ├── correct/         diagrams with correct keys and relationships
+│   └── broken/          diagrams with one structural error each
+├── jsons/               test cases, one folder per category
+│   ├── clean/           correct diagram, no lists (should report nothing)
+│   ├── structural_only/ broken diagram, no lists
+│   ├── user_only/       correct diagram, lists with errors
+│   └── both/            broken diagram, lists with errors
+├── er_parser/
+│   ├── main.py          runs Method A on one diagram
+│   ├── mermaid_parser.py   reads a .mmd file and works out FK targets
+│   ├── models.py        data classes (entities, attributes, relationships)
+│   ├── validator.py     Method A: the rule checks
+│   ├── llm_validator.py Method B: Gemini
+│   ├── evaluator.py     runs both methods on every test case and scores them
+│   ├── test_parser.py
+│   └── test_validator.py
+└── results/             output of evaluator.py
 ```
 
-## Requirements
+## Test cases
 
-- Python 3.8 or newer (tested on 3.13)
-- No third-party packages
+| Category | Cases | Diagrams | Expected errors |
+| --- | --- | --- | --- |
+| clean | 3 | bookstore, enterprise_erp, university | 0 |
+| structural_only | 4 | broken_fk_target, broken_one_to_many, broken_one_to_one, large_diagram | 4 |
+| user_only | 3 | bookstore, enterprise_erp, university | 8 |
+| both | 4 | broken_fk_target, broken_one_to_many, broken_one_to_one, large_diagram | 9 |
 
-On macOS, use `python3` instead of `python`. Run all commands from the
-`CSCE_411_Project` folder.
+Scoring is by flagged attribute, since the two methods word their errors
+differently:
 
-## Quick start
+- **Precision:** of the attributes a method flagged, how many were real errors
+- **Recall:** of the real errors, how many it flagged
+- **Exact accuracy:** share of runs that flagged exactly the right attributes
 
-Parse a diagram and see its tables, keys and relationships:
+## Known limitations
 
-```
-python3 er_parser/mermaid_parser.py diagrams/bookstore.mmd
-```
-
-Run the parser tests (expect 15 lines starting with `ok`):
-
-```
-python3 er_parser/test_parser.py
-```
-
-The validator command will go here once it's built.
-
-## How it works
-
-1. **Parse the diagram.** `er_parser/` reads the `.mmd` file into tables,
-   columns, key tags and relationships, and works out which table each FK
-   points to. See [`er_parser/README.md`](er_parser/README.md) for details.
-2. **Read the user's uniqueness rules**
+- FK targets are worked out from names, so unusually named FKs need a
+  `"references ..."` hint.
+- If two relationship lines connect the same two entities, each FK is checked
+  against both.
+- Only uniqueness is checked: a relationship with no FK, or an FK on the wrong
+  side of a 1:M, isn't reported.
+- Mermaid has no syntax for uniqueness across several attributes together, so
+  that can't be checked.
+- Method B's answers can change between runs, even with temperature 0.

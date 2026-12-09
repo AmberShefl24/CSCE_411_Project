@@ -1,0 +1,10 @@
+erDiagram
+    USER {
+        int user_id PK
+    }
+    PROFILE {
+        int profile_id PK
+        int user_id FK
+        string bio
+    }
+    USER ||--|| PROFILE : has

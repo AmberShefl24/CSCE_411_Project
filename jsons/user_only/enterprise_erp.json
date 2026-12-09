@@ -1,0 +1,15 @@
+{
+  "uniqueness": [
+    "SHIPMENT.tracking_number",
+    "WAREHOUSE.location",
+    "SUPPLIER.phone"
+  ],
+  "not_uniqueness": [
+    "SUPPLIER.contact_email"
+  ],
+  "correct output": [
+    "WAREHOUSE.location - on the unique list but has no UK",
+    "SUPPLIER.phone - on the unique list but not in the diagram",
+    "SUPPLIER.contact_email - on the not-unique list but is tagged UK"
+  ]
+}

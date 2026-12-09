@@ -1,0 +1,7 @@
+{
+  "uniqueness": [],
+  "not_uniqueness": [],
+  "correct output": [
+    "EMPLOYEE.dept_name - FK points to DEPT.dept_name, which is not PK or UK"
+  ]
+}
